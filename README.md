@@ -17,3 +17,21 @@ Metric tables (validation, test, calibrated), Diebold-Mariano tests, regime and 
 ablations, walk-forward QLIKE, test predictions and two figures.
 
 Target and metric definitions are in the header of `run_experiment.py`.
+
+`python make_figure.py` draws the figure below from the saved test predictions.
+
+## Test results (Nov 2022 – Dec 2025, 780 days)
+
+| Model | QLIKE | RMSE |
+|---|---|---|
+| LSTM | 0.252 | 0.00501 |
+| MLP | 0.258 | 0.00499 |
+| HAR (linear) | 0.260 | 0.00499 |
+| SVR | 0.263 | 0.00500 |
+| Random Forest | 0.275 | 0.00509 |
+| GARCH(1,1) | 0.297 | 0.00675 |
+| Persistence | 0.332 | 0.00589 |
+
+The LSTM is not significantly better than the MLP, HAR, SVR or Random Forest (Diebold-Mariano on QLIKE, p >= 0.10).
+
+![Test period forecasts](results/test_forecasts.png)
